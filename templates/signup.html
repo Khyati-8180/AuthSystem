@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        .password-wrapper input {
+            padding-right: 40px;
+        }
+        .eye-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 16px;
+            user-select: none;
+        }
+        .strength-bar-bg {
+            width: 100%;
+            height: 7px;
+            background: #334155;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            transition: width 0.3s ease, background 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes shimmer {
+            0%   { transform: translateX(-100%); }
+            100% { transform: translateX(250%); }
+        }
+        .strength-bar.active::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+            animation: shimmer 1.1s infinite;
+        }
+        .checklist {
+            list-style: none;
+            padding: 0;
+            margin: 4px 0 0 0;
+            width: 100%;
+        }
+        .checklist li {
+            font-size: 13px;
+            color: #64748b;
+            padding: 2px 0;
+            transition: color 0.2s;
+        }
+        .checklist li.pass { color: #22c55e; }
+        .checklist li.fail { color: #ef4444; }
+        #submitBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Signup Page 📝</h2>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if user_exists %}
+            <a href="/" class="btn-link">Go to Login →</a>
+        {% else %}
+            <form action="/signup" method="POST">
+                <input type="text" name="username" placeholder="Enter Username" required>
+
+                <div class="password-wrapper">
+                    <input type="password" name="password" id="passwordInput"
+                           placeholder="Enter Password" oninput="checkStrength()" required>
+                    <span class="eye-icon" onclick="togglePw()">👁️</span>
+                </div>
+
+                <div class="strength-bar-bg">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+
+                <ul class="checklist">
+                    <li id="r1">● At least 6 characters</li>
+                    <li id="r2">● Contains a number</li>
+                    <li id="r3">● Contains a special character</li>
+                    <li id="r4">● Contains an uppercase letter</li>
+                </ul>
+
+                <button type="submit" id="submitBtn" disabled>Signup</button>
+            </form>
+            <a href="/">Already have an account? Login</a>
+        {% endif %}
+    </div>
+
+    <script>
+        const colors = ['#ef4444', '#f97316', '#eab308', '#22c55e'];
+        const rules = [
+            p => p.length >= 6,
+            p => /\d/.test(p),
+            p => /[!@#$%^&*(),.?":{}|<>]/.test(p),
+            p => /[A-Z]/.test(p)
+        ];
+
+        function checkStrength() {
+            const p = document.getElementById('passwordInput').value;
+            const bar = document.getElementById('strengthBar');
+            const btn = document.getElementById('submitBtn');
+            let score = 0;
+
+            ['r1','r2','r3','r4'].forEach((id, i) => {
+                const ok = rules[i](p);
+                if (ok) score++;
+                const el = document.getElementById(id);
+                el.className = p.length === 0 ? '' : ok ? 'pass' : 'fail';
+            });
+
+            bar.style.width = (score / 4 * 100) + '%';
+            bar.style.background = score === 0 ? '#334155' : colors[score - 1];
+            bar.className = 'strength-bar' + (score > 0 ? ' active' : '');
+
+            btn.disabled = score < 4;
+        }
+
+        function togglePw() {
+            const pw = document.getElementById('passwordInput');
+            pw.type = pw.type === 'password' ? 'text' : 'password';
+        }
+    </script>
+</body>
+</html>

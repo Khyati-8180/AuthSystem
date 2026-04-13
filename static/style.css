@@ -1,0 +1,164 @@
+body {
+    margin: 0;
+    background: #0f172a;
+    font-family: Arial, sans-serif;
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* MAIN CARD */
+.container {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 10px;
+    width: 340px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* TITLE */
+h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    width: 100%;
+}
+
+/* FORM */
+form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* INPUTS */
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 5px;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #0ea5e9;
+}
+
+/* LINK */
+a {
+    color: #38bdf8;
+    text-decoration: none;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* PASSWORD WRAPPER */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 40px;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 16px;
+    user-select: none;
+}
+
+/* STRENGTH BAR */
+.strength-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: #334155;
+    border-radius: 10px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+/* CHECKLIST */
+.checklist {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0 0;
+    width: 100%;
+}
+
+.checklist li {
+    font-size: 13px;
+    padding: 2px 0;
+    color: #64748b;
+    transition: color 0.2s;
+}
+
+.checklist li::before {
+    content: '• ';
+}
+
+.checklist li.pass {
+    color: #22c55e;
+}
+
+.checklist li.fail {
+    color: #ef4444;
+}
+
+/* SHIMMER ANIMATION ON STRENGTH BAR */
+.strength-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.5),
+        transparent
+    );
+    animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+    0%   { left: -60%; }
+    100% { left: 120%; }
+}
